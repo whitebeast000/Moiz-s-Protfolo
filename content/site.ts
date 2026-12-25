@@ -6,7 +6,7 @@ export const profile = {
   headline: 'I build apps and websites, then put them in people’s hands.',
   intro: 'Computer science student at the University of Chakwal working in React Native and React. Two Android apps on Google Play and a pet care site with its own API.',
   location: 'Chakwal, Punjab, Pakistan',
-  availability: '“Open to paid internships and junior roles, remote e.t.c"',
+  availability: 'Open to paid internships and junior roles, including remote',
   email: 'abdulmoizcs20@gmail.com',
   github: 'https://github.com/whitebeast000',
   linkedin: 'https://www.linkedin.com/in/abdulm-384ba936a',
