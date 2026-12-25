@@ -1,5 +1,6 @@
 import CaseStudy from '@/components/CaseStudy';
 import ContactForm from '@/components/ContactForm';
+import ScrollReveal from '@/components/ScrollReveal';
 import { experience, education, more, profile, projects, skills } from '@/content/site';
 import { isTodo, visible } from '@/lib/content';
 
@@ -13,6 +14,7 @@ export default function Home() {
   ];
   return (
     <main id="main">
+      <ScrollReveal />
       <section className="wrap hero">
         <div className="glass panel split">
           <div>

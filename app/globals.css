@@ -1,7 +1,8 @@
-:root{color-scheme:light dark;--bg:#eceef2;--ink:#141a38;--muted:#454d72;--line:#141a3826;--link:#3b2fc9;--sun:#ffc53d;--glass:#ffffffb3;--edge:#ffffff;--shade:0 14px 36px -18px #141a3840}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--ink:#f0f2ff;--muted:#bcc2e4;--line:#ffffff24;--link:#c3c9ff;--glass:#ffffff0f;--edge:#ffffff26;--shade:0 20px 60px -20px #000a}}
+:root{color-scheme:light dark;--bg:#eceef2;--ink:#141a38;--muted:#454d72;--line:#141a3826;--link:#0b5c70;--sun:#ffc53d;--glass:#ffffffb3;--edge:#ffffff;--shade:0 14px 36px -18px #141a3840;--grad:linear-gradient(160deg,#c9e8dc 0%,#e9eff2 45%,#c8d9f2 100%)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--ink:#f0f2ff;--muted:#bcc2e4;--line:#ffffff24;--link:#8fe3d0;--glass:#ffffff0f;--edge:#ffffff26;--shade:0 20px 60px -20px #000a;--grad:linear-gradient(160deg,#063b31 0%,#0a121f 50%,#0d2a52 100%)}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}[id]{scroll-margin-top:6rem}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.6 'Figtree Variable',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--grad)}
 .glass{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shade);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
 h1,h2,h3{font-family:'Bricolage Grotesque Variable',system-ui,sans-serif;line-height:1.05;margin:1.6rem 0 .8rem}
 h1{font-size:clamp(2.5rem,5.2vw,4.3rem);letter-spacing:-.025em}h2{font-size:clamp(2rem,4vw,3rem)}h3{font-size:1.5rem}
@@ -38,4 +39,34 @@ input,textarea{font:inherit;color:inherit;background:var(--glass);border:1px sol
 .trap,.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--sun);color:#141a38;padding:.5rem}
 .resume{max-width:50rem;padding-bottom:3rem;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lift{transition:none}.lift:hover{transform:none}}
-@media print{:root{color-scheme:light;--bg:#fff;--ink:#000;--link:#000}nav,.hint,.skip{display:none}body{font-size:10.5pt}h1{font-size:24pt}h2{font-size:14pt}h3{font-size:11pt}}
+@media print{:root{color-scheme:light;--bg:#fff;--ink:#000;--link:#000}body::before,nav,.hint,.skip{display:none}body{font-size:10.5pt}h1{font-size:24pt}h2{font-size:14pt}h3{font-size:11pt}}
+
+/* Animations: skipped for print and for visitors who turn motion off.
+   Entrances use translate/scale so they don't fight the hover transform. */
+@media screen and (prefers-reduced-motion:no-preference){
+body::before{inset:-40%;animation:drift 14s ease-in-out infinite alternate}
+.hero .panel{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+.hero h1{animation:wipe 1.1s .25s cubic-bezier(.6,0,.2,1) backwards}
+.shipped li{animation:slide .7s cubic-bezier(.2,1.3,.4,1) backwards}
+.shipped li:nth-child(1){animation-delay:.5s}.shipped li:nth-child(2){animation-delay:.7s}.shipped li:nth-child(3){animation-delay:.9s}
+.thumb{animation:float 4s ease-in-out infinite}
+li:nth-child(2) .thumb{animation-delay:-1.3s}li:nth-child(3) .thumb{animation-delay:-2.6s}
+.button:not(.ghost){background:linear-gradient(110deg,var(--sun) 40%,#fff3c4 50%,var(--sun) 60%) 100% 0/250% 100%;animation:sheen 3.5s ease-in-out infinite}
+.timeline>li::before{animation:pulse 2s ease-out infinite}
+.tags li,.shot{transition:translate .2s,scale .3s,border-color .2s}
+.tags li:hover{translate:0 -3px;border-color:var(--link)}.shot:hover{scale:1.04}
+.pre{opacity:0}
+.in{animation:reveal .9s cubic-bezier(.2,.8,.2,1) backwards}
+.in .tags li{animation:pop .5s .35s cubic-bezier(.2,1.6,.4,1) backwards}
+.in .tags li:nth-child(2){animation-delay:.43s}.in .tags li:nth-child(3){animation-delay:.51s}.in .tags li:nth-child(4){animation-delay:.59s}.in .tags li:nth-child(n+5){animation-delay:.67s}
+.in .reach li{animation:slide .7s .3s backwards}.in .reach li:nth-child(2){animation-delay:.45s}.in .reach li:nth-child(3){animation-delay:.6s}
+}
+@keyframes drift{from{rotate:-22deg;scale:1}to{rotate:22deg;scale:1.2}}
+@keyframes rise{from{opacity:0;translate:0 40px;scale:.97}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 -10% 0)}}
+@keyframes slide{from{opacity:0;translate:60px 0}}
+@keyframes float{50%{translate:0 -7px}}
+@keyframes sheen{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}
+@keyframes pulse{from{box-shadow:0 0 0 0 var(--sun)}to{box-shadow:0 0 0 12px transparent}}
+@keyframes reveal{from{opacity:0;translate:0 60px;scale:.96}}
+@keyframes pop{from{opacity:0;scale:.4}}
