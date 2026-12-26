@@ -5,6 +5,7 @@ import '@fontsource-variable/figtree';
 import './globals.css';
 import { profile } from '@/content/site';
 import { siteUrl } from '@/lib/url';
+import Nav from '@/components/Nav';
 
 const title = `${profile.name} | React Native and React developer`;
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <nav aria-label="Main"><a href="/"><strong>{profile.name}</strong></a><span><a href="/#work">Work</a><a href="/resume">Résumé</a><a href="/#contact">Contact</a></span></nav>
+        <Nav name={profile.name} />
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       </body>
